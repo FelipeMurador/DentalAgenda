@@ -1,0 +1,58 @@
+@model Agendamento
+@{
+    ViewData["Title"] = "Editar consulta";
+}
+
+<h1 class="h3 mb-3">Editar consulta</h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="PacienteId" class="form-label"></label>
+                <select asp-for="PacienteId" class="form-select" asp-items="ViewBag.PacienteId"></select>
+                <span asp-validation-for="PacienteId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DentistaId" class="form-label"></label>
+                <select asp-for="DentistaId" class="form-select" asp-items="ViewBag.DentistaId"></select>
+                <span asp-validation-for="DentistaId" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Inicio" class="form-label"></label>
+                    <input asp-for="Inicio" class="form-control" type="datetime-local" step="300" />
+                    <span asp-validation-for="Inicio" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Fim" class="form-label"></label>
+                    <input asp-for="Fim" class="form-control" type="datetime-local" step="300" />
+                    <span asp-validation-for="Fim" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<StatusConsulta>()"></select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Procedimento" class="form-label"></label>
+                <input asp-for="Procedimento" class="form-control" />
+                <span asp-validation-for="Procedimento" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Observacoes" class="form-label"></label>
+                <textarea asp-for="Observacoes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Observacoes" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a class="btn btn-outline-secondary" asp-action="Index" asp-route-dia="@Model.Inicio.Date">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

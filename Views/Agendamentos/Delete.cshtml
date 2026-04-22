@@ -1,0 +1,13 @@
+@model Agendamento
+@{
+    ViewData["Title"] = "Excluir consulta";
+}
+
+<h1 class="h3 mb-3 text-danger">Excluir consulta</h1>
+<p>Remover o agendamento de <strong>@Model.Paciente.Nome</strong> em @Model.Inicio.ToString("dd/MM/yyyy HH:mm")?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a class="btn btn-outline-secondary" asp-action="Index" asp-route-dia="@Model.Inicio.Date">Cancelar</a>
+</form>
